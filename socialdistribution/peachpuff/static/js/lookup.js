@@ -9,6 +9,23 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
+// https://stackoverflow.com/questions/23349883/how-to-pass-csrf-token-to-javascript-file-in-django
+function getCookie(name) {
+    var cookieValue = null;
+    if (document.cookie && document.cookie != '') {
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i].trim();
+            // Does this cookie string begin with the name we want?
+            if (cookie.substring(0, name.length + 1) == (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
 function lookupButtonClick(event) {
     const overlay = document.createElement('div');
     overlay.className = "lookup-overlay-effect";
@@ -42,6 +59,11 @@ function lookupButtonClick(event) {
     button.setAttribute('type', 'submit');
     button.classList.add('lookup-submit');
     button.textContent = "Search";
+    const csrf_token = document.createElement('input');
+    csrf_token.name="csrfmiddlewaretoken";
+    csrf_token.type="hidden";
+    csrf_token.value=getCookie("csrftoken");
+    form.appendChild(csrf_token);
 
     form.appendChild(label);
     form.appendChild(input);
