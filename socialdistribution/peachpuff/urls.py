@@ -1,7 +1,7 @@
 from django.urls import path, re_path
 
 from .apis import author_api, comment_api, entry_api, follower_api, inbox_api, like_api
-from .views import admin_views, auth_views, entry_views, follower_views, profile_views, stream_views
+from .views import admin_views, auth_views, entry_views, follower_views, profile_views, stream_views, navbar_views
 
 urlpatterns = [
     path('create/', entry_views.create, name='create'),
@@ -14,6 +14,8 @@ urlpatterns = [
     path('entry/<int:entry_id>/delete', entry_views.delete_entry, name='delete_entry'),
     path('authors/<int:author_serial>/entries/<int:entry_serial>', entry_views.entry_view, name='entry_view'),
     path('authors/<int:author_serial>/entries/<int:entry_serial>/image', entry_views.entry_view_image, name='entry_view_image'),
+
+    path('authors/remote/lookup', navbar_views.lookup, name='lookup'),
 
     #Followers
 
